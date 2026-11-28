@@ -17,16 +17,16 @@ Built on [DEIMv2](https://github.com/Intellindust-AI-Lab/DEIMv2). At test time o
 
 Weights are published under **GitHub Releases** (tag `weights-v1`):
 
-- [etca_xview_to_dota_full_seed0.pth](https://github.com/JackLeeAI/ETCA-DETR/releases/download/weights-v1/etca_xview_to_dota_full_seed0.pth)
-- [etca_carpk_to_ucas_full.pth](https://github.com/JackLeeAI/ETCA-DETR/releases/download/weights-v1/etca_carpk_to_ucas_full.pth)
-- [etca_hrrsd_to_ssdd_full.pth](https://github.com/JackLeeAI/ETCA-DETR/releases/download/weights-v1/etca_hrrsd_to_ssdd_full.pth)
+- [etca_xview_to_dota_full_seed0.pth](https://github.com/JackLeeAI/ETCA--DETR/releases/download/weights-v1/etca_xview_to_dota_full_seed0.pth)
+- [etca_carpk_to_ucas_full.pth](https://github.com/JackLeeAI/ETCA--DETR/releases/download/weights-v1/etca_carpk_to_ucas_full.pth)
+- [etca_hrrsd_to_ssdd_full.pth](https://github.com/JackLeeAI/ETCA--DETR/releases/download/weights-v1/etca_hrrsd_to_ssdd_full.pth)
 
 > Seed-0 xView checkpoint is released as a representative Full student; paper tables report three-seed means.
 
 ## Setup
 
 ```bash
-git clone https://github.com/JackLeeAI/ETCA-DETR.git
+git clone https://github.com/JackLeeAI/ETCA--DETR.git
 cd ETCA-DETR
 pip install -r requirements.txt
 ```
