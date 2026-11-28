@@ -142,4 +142,3 @@ dmypy.json
 *.zip
 *.html
 .DS_Store
-weights/*.pth

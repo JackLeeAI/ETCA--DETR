@@ -15,7 +15,7 @@ Built on [DEIMv2](https://github.com/Intellindust-AI-Lab/DEIMv2). At test time o
 | CARPK → UCAS | 800 | [`configs/inference/carpk_to_ucas_full.yml`](configs/inference/carpk_to_ucas_full.yml) | `etca_carpk_to_ucas_full.pth` | 81.7 |
 | HRRSD → SSDD | 640 | [`configs/inference/hrrsd_to_ssdd_full.yml`](configs/inference/hrrsd_to_ssdd_full.yml) | `etca_hrrsd_to_ssdd_full.pth` | 81.8 |
 
-Weights are published under **GitHub Releases** (tag `weights-v1`):
+Primary download: files in [`weights/`](weights/) (inference-only `model`+`ema` checkpoints, ~75MB each). Also mirrored under GitHub Releases (tag `weights-v1`) when assets are attached:
 
 - [etca_xview_to_dota_full_seed0.pth](https://github.com/JackLeeAI/ETCA--DETR/releases/download/weights-v1/etca_xview_to_dota_full_seed0.pth)
 - [etca_carpk_to_ucas_full.pth](https://github.com/JackLeeAI/ETCA--DETR/releases/download/weights-v1/etca_carpk_to_ucas_full.pth)
