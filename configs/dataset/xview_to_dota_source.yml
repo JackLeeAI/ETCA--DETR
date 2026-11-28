@@ -1,0 +1,42 @@
+# xView (3c) → DOTA: source-labeled train, eval on DOTA val crops.
+# Classes (id order): plane, storage-tank, ship.
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 3
+remap_mscoco_category: False
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /mnt/hdd/算法/datasets/xView/crop_800_100_3c/train_images
+    ann_file: /mnt/hdd/算法/datasets/xView/crop_800_100_3c/coco_annotations/train_3c.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: True
+  num_workers: 0
+  drop_last: True
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/val/train_images
+    ann_file: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/annotations/val_3c.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: False
+  num_workers: 0
+  drop_last: False
+  collate_fn:
+    type: BatchImageCollateFunction

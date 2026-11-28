@@ -1,0 +1,41 @@
+# UCAS-AOD (car) → CARPK: source-labeled train, eval on CARPK test.
+task: detection
+
+evaluator:
+  type: CocoEvaluator
+  iou_types: ['bbox', ]
+
+num_classes: 1
+remap_mscoco_category: False
+
+train_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /mnt/hdd/算法/datasets/UCAS-AOD/train_images
+    ann_file: /mnt/hdd/算法/datasets/UCAS-AOD/train.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: True
+  num_workers: 0
+  drop_last: True
+  collate_fn:
+    type: BatchImageCollateFunction
+
+val_dataloader:
+  type: DataLoader
+  dataset:
+    type: CocoDetection
+    img_folder: /mnt/hdd/算法/datasets/CARPK/test_images
+    ann_file: /mnt/hdd/算法/datasets/CARPK/test.json
+    return_masks: False
+    transforms:
+      type: Compose
+      ops: ~
+  shuffle: False
+  num_workers: 0
+  drop_last: False
+  collate_fn:
+    type: BatchImageCollateFunction

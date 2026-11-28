@@ -1,0 +1,39 @@
+# DEIMv2 ViT-T student used by ETCA-DETR at inference.
+__include__:
+  - ../../runtime.yml
+  - ../../base/dataloader.yml
+  - ../../base/optimizer.yml
+  - ../../base/deimv2.yml
+
+print_freq: 50
+use_amp: True
+criterion: DEIMCriterion
+
+DEIM:
+  backbone: DINOv3STAs
+
+DINOv3STAs:
+  name: vit_tiny
+  embed_dim: 192
+  weights_path: ./ckpts/vitt_distill.pt
+  interaction_indexes: [3, 7, 11]
+  num_heads: 3
+
+HybridEncoder:
+  in_channels: [192, 192, 192]
+  depth_mult: 0.67
+  expansion: 0.34
+  hidden_dim: 192
+  dim_feedforward: 512
+
+DEIMTransformer:
+  feat_channels: [192, 192, 192]
+  hidden_dim: 192
+  dim_feedforward: 512
+  num_layers: 4
+  eval_idx: -1
+  text_embed_path: null
+
+ema:
+  decay: 0.999
+  warmups: 0
