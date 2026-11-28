@@ -16,7 +16,11 @@ import torch.nn.functional as F
 from .utils import get_activation
 
 from ..core import register
-from ..da.text_guidance import TextGuidance
+
+try:
+    from ..da.text_guidance import TextGuidance
+except ImportError:  # pragma: no cover - withheld in public inference release
+    TextGuidance = None
 
 __all__ = ['HybridEncoder']
 
@@ -430,6 +434,8 @@ class HybridEncoder(nn.Module):
         self._reset_parameters()
         self.tg_fe = None
         if tg:
+            if TextGuidance is None:
+                raise ImportError('TextGuidance is not included in this public release')
             if not tg_text_path:
                 raise ValueError('tg=true requires tg_text_path')
             self.tg_fe = TextGuidance(hidden_dim, tg_text_path, num_classes, nhead=nhead, name='TG-FE')

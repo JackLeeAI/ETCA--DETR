@@ -1,7 +1,7 @@
 # Inference / eval config for ETCA-DETR Full on CARPK→UCAS (ViT-T, 800).
 # Paper mean AP50 (3 seeds): 81.7
 __include__:
-  - ../../dataset/carpk_to_ucas_source.yml
+  - ../dataset/carpk_to_ucas_source.yml
   - ./_deimv2_vitt.yml
 
 output_dir: ./outputs/infer_carpk_to_ucas_full

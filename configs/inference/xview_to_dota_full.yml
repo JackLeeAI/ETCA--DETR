@@ -1,7 +1,7 @@
 # Inference / eval config for ETCA-DETR Full on xView→DOTA (ViT-T, 800).
 # Paper mean AP50 (3 seeds): 75.9
 __include__:
-  - ../../dataset/xview_to_dota_source.yml
+  - ../dataset/xview_to_dota_source.yml
   - ./_deimv2_vitt.yml
 
 output_dir: ./outputs/infer_xview_to_dota_full

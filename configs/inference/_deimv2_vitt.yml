@@ -1,9 +1,9 @@
 # DEIMv2 ViT-T student used by ETCA-DETR at inference.
 __include__:
-  - ../../runtime.yml
-  - ../../base/dataloader.yml
-  - ../../base/optimizer.yml
-  - ../../base/deimv2.yml
+  - ../runtime.yml
+  - ../base/dataloader.yml
+  - ../base/optimizer.yml
+  - ../base/deimv2.yml
 
 print_freq: 50
 use_amp: True

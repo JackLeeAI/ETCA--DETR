@@ -1,7 +1,7 @@
 # Inference / eval config for ETCA-DETR Full on HRRSD→SSDD (ViT-T, 640).
 # Paper mean AP50 (3 seeds): 81.8
 __include__:
-  - ../../dataset/hrrsd_to_ssdd_source.yml
+  - ../dataset/hrrsd_to_ssdd_source.yml
   - ./_deimv2_vitt.yml
 
 output_dir: ./outputs/infer_hrrsd_to_ssdd_full

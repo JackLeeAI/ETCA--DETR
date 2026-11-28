@@ -20,8 +20,14 @@ from typing import List
 from ..core import register
 from .denoising import get_contrastive_denoising_training_group
 from .utils import deformable_attention_core_func_v2, get_activation, inverse_sigmoid, bias_init_with_prob
-from ..da.text_classifier import TextScoreHead
-from ..da.text_guidance import TextGuidance
+try:
+    from ..da.text_classifier import TextScoreHead
+except ImportError:  # pragma: no cover - withheld in public inference release
+    TextScoreHead = None
+try:
+    from ..da.text_guidance import TextGuidance
+except ImportError:  # pragma: no cover - withheld in public inference release
+    TextGuidance = None
 
 from .dfine_decoder import MSDeformableAttention, LQE, Integral
 from .dfine_utils import weighting_function, distance2bbox
@@ -315,6 +321,8 @@ class DEIMTransformer(nn.Module):
 
         self.text_embed_path = text_embed_path
         if text_embed_path:
+            if TextScoreHead is None:
+                raise ImportError('TextScoreHead is not included in this public release')
             if query_select_method == 'agnostic':
                 raise ValueError('text classifier requires query_select_method=default')
             text_embed = torch.load(text_embed_path, map_location='cpu')['embed']
@@ -331,6 +339,8 @@ class DEIMTransformer(nn.Module):
 
         self.tg_qe = None
         if tg:
+            if TextGuidance is None:
+                raise ImportError('TextGuidance is not included in this public release')
             if not tg_text_path:
                 raise ValueError('tg=true requires tg_text_path')
             self.tg_qe = TextGuidance(hidden_dim, tg_text_path, num_classes, nhead=nhead, name='TG-QE')
@@ -612,7 +622,7 @@ class DEIMTransformer(nn.Module):
                    'ref_points': out_refs[-1], 'up': self.up, 'reg_scale': self.reg_scale,
                    'query': query}
             score_head = self.dec_score_head[self.eval_idx]
-            if isinstance(score_head, TextScoreHead):
+            if TextScoreHead is not None and isinstance(score_head, TextScoreHead):
                 out['query_embed'] = score_head.embed(query)
                 out['text_embed'] = score_head.text_embed
         else:
