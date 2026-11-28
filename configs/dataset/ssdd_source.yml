@@ -12,8 +12,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/SSDD/train_images
-    ann_file: /mnt/hdd/算法/datasets/SSDD/train.json
+    img_folder: ./data/SSDD/train_images
+    ann_file: ./data/SSDD/train.json
     return_masks: False
   shuffle: True
   num_workers: 4
@@ -25,8 +25,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/SSDD/test_images
-    ann_file: /mnt/hdd/算法/datasets/SSDD/test.json
+    img_folder: ./data/SSDD/test_images
+    ann_file: ./data/SSDD/test.json
     return_masks: False
   shuffle: False
   num_workers: 4

@@ -13,8 +13,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/CARPK/train_images
-    ann_file: /mnt/hdd/算法/datasets/CARPK/train.json
+    img_folder: ./data/CARPK/train_images
+    ann_file: ./data/CARPK/train.json
     return_masks: False
     transforms:
       type: Compose
@@ -29,8 +29,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/UCAS-AOD/val_images
-    ann_file: /mnt/hdd/算法/datasets/UCAS-AOD/val.json
+    img_folder: ./data/UCAS-AOD/val_images
+    ann_file: ./data/UCAS-AOD/val.json
     return_masks: False
     transforms:
       type: Compose

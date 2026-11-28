@@ -12,8 +12,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/HRRSD/train_images
-    ann_file: /mnt/hdd/算法/datasets/HRRSD/train.json
+    img_folder: ./data/HRRSD/train_images
+    ann_file: ./data/HRRSD/train.json
     return_masks: False
     transforms:
       type: Compose
@@ -28,8 +28,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/SSDD/test_images
-    ann_file: /mnt/hdd/算法/datasets/SSDD/test.json
+    img_folder: ./data/SSDD/test_images
+    ann_file: ./data/SSDD/test.json
     return_masks: False
     transforms:
       type: Compose

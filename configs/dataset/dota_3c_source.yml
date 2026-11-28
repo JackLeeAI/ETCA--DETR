@@ -13,8 +13,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/train/train_images
-    ann_file: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/annotations/train_3c.json
+    img_folder: ./data/DOTA1.0/crop_800_100_3c/train/train_images
+    ann_file: ./data/DOTA1.0/crop_800_100_3c/annotations/train_3c.json
     return_masks: False
     transforms:
       type: Compose
@@ -29,8 +29,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/val/train_images
-    ann_file: /mnt/hdd/算法/datasets/DOTA1.0/crop_800_100_3c/annotations/val_3c.json
+    img_folder: ./data/DOTA1.0/crop_800_100_3c/val/train_images
+    ann_file: ./data/DOTA1.0/crop_800_100_3c/annotations/val_3c.json
     return_masks: False
     transforms:
       type: Compose

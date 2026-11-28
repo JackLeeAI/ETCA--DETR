@@ -12,8 +12,8 @@ train_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/UCAS-AOD/train_images
-    ann_file: /mnt/hdd/算法/datasets/UCAS-AOD/train.json
+    img_folder: ./data/UCAS-AOD/train_images
+    ann_file: ./data/UCAS-AOD/train.json
     return_masks: False
   shuffle: True
   num_workers: 4
@@ -25,8 +25,8 @@ val_dataloader:
   type: DataLoader
   dataset:
     type: CocoDetection
-    img_folder: /mnt/hdd/算法/datasets/UCAS-AOD/val_images
-    ann_file: /mnt/hdd/算法/datasets/UCAS-AOD/val.json
+    img_folder: ./data/UCAS-AOD/val_images
+    ann_file: ./data/UCAS-AOD/val.json
     return_masks: False
   shuffle: False
   num_workers: 4

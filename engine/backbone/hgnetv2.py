@@ -590,11 +590,10 @@ class HGNetv2(nn.Module):
     @staticmethod
     def load_partial_state_dict(model, state_dict):
         model_dict = model.state_dict()
-        # 只保留shape完全一致的参数
+        # Keep only parameters whose shapes match the current model.
         filtered_dict = {k: v for k, v in state_dict.items()
                         if k in model_dict and v.shape == model_dict[k].shape}
 
-        # 更新模型参数
         model_dict.update(filtered_dict)
         model.load_state_dict(model_dict, strict=False)
         missing = set(model_dict.keys()) - set(filtered_dict.keys())
